@@ -1,0 +1,23 @@
+{
+ "date": "2026-11-30",
+ "followers": null,
+ "media_count": null,
+ "week": {
+  "reach": null,
+  "profile_views": null,
+  "website_clicks": null,
+  "accounts_engaged": null,
+  "follows_and_unfollows": null
+ },
+ "posts": [],
+ "notes": [
+  "17841462444979218 : 400 {\"error\":{\"message\":\"API access blocked.\",\"type\":\"OAuthException\",\"code\":200,\"error_subcode\":5258005,\"fbtrace_id\":\"AczfnRAKkJdSbZoRiEQB-1B\"}}",
+  "media : 400 {\"error\":{\"message\":\"API access blocked.\",\"type\":\"OAuthException\",\"code\":200,\"error_subcode\":5258005,\"fbtrace_id\":\"ATXigOgTYqCnyGS1vXl9KSi\"}}",
+  "insights reach: 400 {\"error\":{\"message\":\"API access blocked.\",\"type\":\"OAuthException\",\"code\":200,\"error_subcode\":5258005,\"fbtrace_id\":\"Aytl18vky84sbdGCZGO06Xn\"}}",
+  "insights profile_views: 400 {\"error\":{\"message\":\"API access blocked.\",\"type\":\"OAuthException\",\"code\":200,\"error_subcode\":5258005,\"fbtrace_id\":\"AII6a8snYcRqDmPEHRCQhI9\"}}",
+  "insights website_clicks: 400 {\"error\":{\"message\":\"API access blocked.\",\"type\":\"OAuthException\",\"code\":200,\"error_subcode\":5258005,\"fbtrace_id\":\"A1-4DUPJgGcGff7oOZqGUat\"}}",
+  "insights accounts_engaged: 400 {\"error\":{\"message\":\"API access blocked.\",\"type\":\"OAuthException\",\"code\":200,\"error_subcode\":5258005,\"fbtrace_id\":\"AN6VVrlFkgQq2XgLcVTKqwO\"}}",
+  "insights follows_and_unfollows: 400 {\"error\":{\"message\":\"API access blocked.\",\"type\":\"OAuthException\",\"code\":200,\"error_subcode\":5258005,\"fbtrace_id\":\"AohodFO-mni4ftFA5k6hMK4\"}}"
+ ],
+ "followers_prev": null
+}
