@@ -1,0 +1,427 @@
+{
+ "month": "2026-11",
+ "asof": "2026-12-02",
+ "clinics_start": 135,
+ "clinics_end": 199,
+ "prices_start": 604,
+ "prices_end": 947,
+ "added": 326,
+ "changed": 15,
+ "days": 30,
+ "rows": [
+  {
+   "group": "医療脱毛",
+   "short": "医療脱毛",
+   "gid": "hair",
+   "cat": "armpit5",
+   "sub": "両ワキ 5回",
+   "all": {
+    "n": 25,
+    "min": 2480,
+    "med": 13695,
+    "max": 40000
+   },
+   "tokyo": {
+    "n": 3,
+    "min": 13200,
+    "med": 13300,
+    "max": 40000
+   },
+   "osaka": {
+    "n": 4,
+    "min": 13060,
+    "med": 13200.0,
+    "max": 22500
+   }
+  },
+  {
+   "group": "医療脱毛",
+   "short": "医療脱毛",
+   "gid": "hair",
+   "cat": "body5",
+   "sub": "全身(顔・VIO除く) 5回",
+   "all": {
+    "n": 23,
+    "min": 51000,
+    "med": 217800,
+    "max": 458500
+   },
+   "tokyo": {
+    "n": 3,
+    "min": 211200,
+    "med": 280000,
+    "max": 458500
+   },
+   "osaka": {
+    "n": 5,
+    "min": 110000,
+    "med": 200000,
+    "max": 275000
+   }
+  },
+  {
+   "group": "医療脱毛",
+   "short": "医療脱毛",
+   "gid": "hair",
+   "cat": "bodyfull5",
+   "sub": "全身(顔・VIO含む) 5回",
+   "all": {
+    "n": 19,
+    "min": 87500,
+    "med": 340000,
+    "max": 470000
+   },
+   "tokyo": {
+    "n": 2,
+    "min": 236500,
+    "med": 298250.0,
+    "max": 360000
+   },
+   "osaka": {
+    "n": 3,
+    "min": 198000,
+    "med": 275000,
+    "max": 300000
+   }
+  },
+  {
+   "group": "ボトックス",
+   "short": "ボトックス",
+   "gid": "botox",
+   "cat": "wrinkle",
+   "sub": "シワ 1部位(額など)",
+   "all": {
+    "n": 258,
+    "min": 1000,
+    "med": 16750.0,
+    "max": 60000
+   },
+   "tokyo": {
+    "n": 119,
+    "min": 1000,
+    "med": 17380,
+    "max": 60000
+   },
+   "osaka": {
+    "n": 27,
+    "min": 8800,
+    "med": 16500,
+    "max": 44000
+   }
+  },
+  {
+   "group": "ボトックス",
+   "short": "ボトックス",
+   "gid": "botox",
+   "cat": "jaw",
+   "sub": "エラ(両側)",
+   "all": {
+    "n": 212,
+    "min": 5880,
+    "med": 36150.0,
+    "max": 110000
+   },
+   "tokyo": {
+    "n": 97,
+    "min": 8250,
+    "med": 39600,
+    "max": 110000
+   },
+   "osaka": {
+    "n": 19,
+    "min": 17600,
+    "med": 40000,
+    "max": 55000
+   }
+  },
+  {
+   "group": "ヒアルロン酸",
+   "short": "ヒアルロン酸",
+   "gid": "filler",
+   "cat": "filler",
+   "sub": "1cc",
+   "all": {
+    "n": 138,
+    "min": 15800,
+    "med": 66000.0,
+    "max": 132000
+   },
+   "tokyo": {
+    "n": 49,
+    "min": 16500,
+    "med": 74800,
+    "max": 132000
+   },
+   "osaka": {
+    "n": 14,
+    "min": 20900,
+    "med": 63000.0,
+    "max": 88000
+   }
+  },
+  {
+   "group": "シミ・くすみ(IPL)",
+   "short": "シミ・IPL",
+   "gid": "spot",
+   "cat": "ipl",
+   "sub": "顔全体 1回",
+   "all": {
+    "n": 88,
+    "min": 5500,
+    "med": 22825.0,
+    "max": 66000
+   },
+   "tokyo": {
+    "n": 40,
+    "min": 5500,
+    "med": 27500.0,
+    "max": 66000
+   },
+   "osaka": {
+    "n": 12,
+    "min": 6930,
+    "med": 16650.0,
+    "max": 27500
+   }
+  },
+  {
+   "group": "リジュラン・肌育",
+   "short": "リジュラン",
+   "gid": "booster",
+   "cat": "rejuran",
+   "sub": "1cc あたり",
+   "all": {
+    "n": 78,
+    "min": 15481.48148148148,
+    "med": 33166.666666666664,
+    "max": 59800.0
+   },
+   "tokyo": {
+    "n": 41,
+    "min": 22000.0,
+    "med": 35000.0,
+    "max": 59800.0
+   },
+   "osaka": {
+    "n": 12,
+    "min": 15481.48148148148,
+    "med": 30350.0,
+    "max": 49500.0
+   }
+  },
+  {
+   "group": "リジュラン・肌育",
+   "short": "リジュラン",
+   "gid": "booster",
+   "cat": "rejuranpkg",
+   "sub": "1本・顔全体など",
+   "all": {
+    "n": 31,
+    "min": 24800,
+    "med": 44000,
+    "max": 88000
+   },
+   "tokyo": {
+    "n": 15,
+    "min": 24800,
+    "med": 45000,
+    "max": 88000
+   },
+   "osaka": {
+    "n": 5,
+    "min": 35000,
+    "med": 44000,
+    "max": 53000
+   }
+  }
+ ],
+ "changes": [
+  {
+   "date": "2026-11-14",
+   "clinic": "あきた美容クリニック",
+   "clinicId": "akitabiyo",
+   "pref": "秋田県",
+   "item": "STELLA M22 XPL",
+   "cat": "ipl",
+   "sub": "シミ・IPL 顔全体 1回",
+   "from": 12000,
+   "to": 20000
+  },
+  {
+   "date": "2026-11-14",
+   "clinic": "あきた美容クリニック",
+   "clinicId": "akitabiyo",
+   "pref": "秋田県",
+   "item": "STELLA M22 XPL",
+   "cat": "ipl",
+   "sub": "シミ・IPL 顔全体 1回",
+   "from": 15000,
+   "to": 22000
+  },
+  {
+   "date": "2026-11-16",
+   "clinic": "千春皮フ科クリニック 広尾院",
+   "clinicId": "chiharu",
+   "pref": "東京都",
+   "item": "BBL フォトフェイシャル(看護師)",
+   "cat": "ipl",
+   "sub": "シミ・IPL 顔全体 1回",
+   "from": 8800,
+   "to": 16500
+  },
+  {
+   "date": "2026-11-16",
+   "clinic": "千春皮フ科クリニック 広尾院",
+   "clinicId": "chiharu",
+   "pref": "東京都",
+   "item": "BBL フォトフェイシャル(看護師)",
+   "cat": "ipl",
+   "sub": "シミ・IPL 顔全体 1回",
+   "from": 38500,
+   "to": 24200
+  },
+  {
+   "date": "2026-11-17",
+   "clinic": "Leap beauty clinic(リープ美容クリニック)",
+   "clinicId": "leap",
+   "pref": "栃木県",
+   "item": "アラガン製",
+   "cat": "wrinkle",
+   "sub": "ボトックス シワ 1部位(額など)",
+   "from": 16280,
+   "to": 14800
+  },
+  {
+   "date": "2026-11-17",
+   "clinic": "Leap beauty clinic(リープ美容クリニック)",
+   "clinicId": "leap",
+   "pref": "栃木県",
+   "item": "アラガン製",
+   "cat": "jaw",
+   "sub": "ボトックス エラ(両側)",
+   "from": 43560,
+   "to": 38000
+  },
+  {
+   "date": "2026-11-17",
+   "clinic": "Leap beauty clinic(リープ美容クリニック)",
+   "clinicId": "leap",
+   "pref": "栃木県",
+   "item": "ジュビダームビスタ(ボリューマ等)",
+   "cat": "filler",
+   "sub": "ヒアルロン酸 1cc",
+   "from": 84700,
+   "to": 79800
+  },
+  {
+   "date": "2026-11-17",
+   "clinic": "Leap beauty clinic(リープ美容クリニック)",
+   "clinicId": "leap",
+   "pref": "栃木県",
+   "item": "ニューラミス",
+   "cat": "filler",
+   "sub": "ヒアルロン酸 1cc",
+   "from": 54800,
+   "to": 59800
+  },
+  {
+   "date": "2026-11-17",
+   "clinic": "Leap beauty clinic(リープ美容クリニック)",
+   "clinicId": "leap",
+   "pref": "栃木県",
+   "item": "ボラックス",
+   "cat": "filler",
+   "sub": "ヒアルロン酸 1cc",
+   "from": 96800,
+   "to": 98000
+  },
+  {
+   "date": "2026-11-17",
+   "clinic": "Leap beauty clinic(リープ美容クリニック)",
+   "clinicId": "leap",
+   "pref": "栃木県",
+   "item": "韓国製",
+   "cat": "wrinkle",
+   "sub": "ボトックス シワ 1部位(額など)",
+   "from": 9680,
+   "to": 8800
+  },
+  {
+   "date": "2026-11-17",
+   "clinic": "Leap beauty clinic(リープ美容クリニック)",
+   "clinicId": "leap",
+   "pref": "栃木県",
+   "item": "韓国製",
+   "cat": "jaw",
+   "sub": "ボトックス エラ(両側)",
+   "from": 21560,
+   "to": 19600
+  },
+  {
+   "date": "2026-11-19",
+   "clinic": "自由が丘ウェルエイジングビューティークリニック",
+   "clinicId": "wellaging",
+   "pref": "東京都",
+   "item": "ボトックス(アラガン社製)",
+   "cat": "jaw",
+   "sub": "ボトックス エラ(両側)",
+   "from": 22000,
+   "to": 24000
+  },
+  {
+   "date": "2026-11-29",
+   "clinic": "新橋皮膚科形成外科",
+   "clinicId": "shinbashi",
+   "pref": "東京都",
+   "item": "イノトックス",
+   "cat": "wrinkle",
+   "sub": "ボトックス シワ 1部位(額など)",
+   "from": 13000,
+   "to": 12000
+  },
+  {
+   "date": "2026-11-30",
+   "clinic": "JK美容クリニック",
+   "clinicId": "jkmedical",
+   "pref": "山梨県",
+   "item": "韓国製プレミアム",
+   "cat": "filler",
+   "sub": "ヒアルロン酸 1cc",
+   "from": 29800,
+   "to": 19800
+  },
+  {
+   "date": "2026-11-30",
+   "clinic": "JK美容クリニック",
+   "clinicId": "jkmedical",
+   "pref": "山梨県",
+   "item": "韓国製ベーシック",
+   "cat": "filler",
+   "sub": "ヒアルロン酸 1cc",
+   "from": 19800,
+   "to": 15800
+  }
+ ],
+ "prefs": [
+  [
+   "東京都",
+   94
+  ],
+  [
+   "大阪府",
+   17
+  ],
+  [
+   "兵庫県",
+   5
+  ],
+  [
+   "北海道",
+   5
+  ],
+  [
+   "神奈川県",
+   5
+  ]
+ ]
+}

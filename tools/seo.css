@@ -45,3 +45,8 @@ footer .glinks{margin-bottom:10px}
 .gc span{font-size:13px;color:var(--muted);line-height:1.7}
 .gt.nb small{display:block;font-size:11px;color:var(--muted,#888)}
 .gt.nb tr.me td{font-weight:700;background:rgba(224,48,108,.06)}
+.faq h3{font-size:14.5px;margin:14px 0 4px}
+.faq p{margin:0 0 8px;font-size:13.5px;line-height:1.8}
+.rp td:first-child{min-width:8.5em}
+.rp td{white-space:nowrap}
+.rp td:first-child{white-space:normal}

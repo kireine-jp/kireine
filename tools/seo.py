@@ -53,6 +53,15 @@ def unit_price(p):
     if p["cat"] == "rejuran" and p.get("cc"): return p["price"] / p["cc"]
     return p["price"]
 
+HAIR_TIMES = {"armpit5": 5, "body5": 5, "bodyfull5": 5}
+
+def per_unit(p):
+    """表示用の単位あたり価格(並び順には使わない)。リジュラン=1cc、ボトックス=1単位、脱毛=1回。"""
+    if p["cat"] == "rejuran" and p.get("cc") and p["cc"] != 1: return f'1ccあたり {yen(p["price"] / p["cc"])}円'
+    if p["cat"] in ("wrinkle", "jaw") and p.get("units"): return f'1単位あたり {yen(p["price"] / p["units"])}円'
+    if p["cat"] in HAIR_TIMES: return f'1回あたり {yen(p["price"] / HAIR_TIMES[p["cat"]])}円'
+    return ""
+
 def write_page(OUT, SITE, groups, css, path, title, desc, crumbs, body, extra_head="", noindex=False, og_type="article"):
     d = os.path.join(OUT, path.strip("/"))
     os.makedirs(d, exist_ok=True)
@@ -80,7 +89,7 @@ def write_page(OUT, SITE, groups, css, path, title, desc, crumbs, body, extra_he
 {body}
 <p class="disc">掲載料金は各クリニック公式サイトの掲載額(確認日時点)です。初診料・麻酔代などが別途かかる場合があり、最終的な金額・施術内容・リスクは診察でご確認ください。キレイネは特定の医療機関を推奨するものではなく、掲載院から掲載料・紹介料を受け取っていません。並び順は料金データだけで決めています。</p>
 </main>
-<footer><nav class="glinks">{''.join(f'<a href="/{g["id"]}/">{esc(g["name"])}</a>' for g in groups)}</nav><nav><a href="/">トップ</a><a href="/guide/">料金の見方ガイド</a><a href="/guide/method/">編集方針</a><a href="/about">運営者情報</a><a href="/terms">利用規約</a><a href="/privacy">プライバシーポリシー</a><a href="/contact">お問い合わせ</a></nav><p>© {datetime.date.today().year} キレイネ</p></footer>
+<footer><nav class="glinks">{''.join(f'<a href="/{g["id"]}/">{esc(g["name"])}</a>' for g in groups)}</nav><nav><a href="/">トップ</a><a href="/guide/">料金の見方ガイド</a><a href="/guide/method/">編集方針</a><a href="/report/">料金相場レポート</a><a href="/about">運営者情報</a><a href="/terms">利用規約</a><a href="/privacy">プライバシーポリシー</a><a href="/contact">お問い合わせ</a></nav><p>© {datetime.date.today().year} キレイネ</p></footer>
 </body>
 </html>
 """
@@ -112,7 +121,8 @@ def generate(OUT, clinics, prices, updates, groups, css, SITE):
         tags = []
         if p.get("cond") and p["cond"] != "通常": tags.append(f'<em class="t c">{esc(p["cond"])}</em>')
         tags.append('<em class="t">税込</em>' if p.get("tax") else '<em class="t w">税表記要確認</em>')
-        up = f'<small>1ccあたり {yen(unit_price(p))}円</small>' if p["cat"] == "rejuran" and p.get("cc") and p["cc"] != 1 else ""
+        up = per_unit(p)
+        up = f'<small>{up}</small>' if up else ""
         rk = f'<b class="rk">{rank}</b>' if rank else ""
         head = (f'<span class="cn">{esc(p.get("product", ""))}</span>' if compact else
                 f'<a class="cn" href="/clinic/{esc(c["id"])}/">{esc(c["name"])}</a><span class="m">{esc(loc)}</span>')
@@ -188,6 +198,10 @@ def generate(OUT, clinics, prices, updates, groups, css, SITE):
                     if len(v) >= 2: med[nm] = statistics.median(v)
                 if len(med) == 2:
                     li.append(f'{esc(label)}の中央値は韓国製が{yen(med["韓国製"])}円、アラガンが{yen(med["アラガン"])}円。同じ院でも製剤によって料金が変わることがあります。')
+                wu = sorted((p for p in norm if p.get("units")), key=lambda p: p["price"] / p["units"])
+                if len({p["clinicId"] for p in wu}) >= 2:
+                    u0 = wu[0]
+                    li.append(f'単位数を公開している{len({p["clinicId"] for p in wu})}院で{esc(label)}を1単位あたりに直すと、最安は{esc(C[u0["clinicId"]]["name"])}の{yen(u0["price"] / u0["units"])}円({u0["units"]:g}単位・{yen(u0["price"])}円)。単位数が少ないと総額は安く見えるため、単位あたりでも比べてみてください。')
             first = {p["clinicId"] for p in sp if p.get("cond") == "初回"}
             if first: li.append(f'{len(first)}院は初回価格を別に掲載しています。2回目以降も通う場合は、通常価格で比べるのがおすすめです。')
             notax = {p["clinicId"] for p in sp if not p.get("tax")}
@@ -202,6 +216,44 @@ def generate(OUT, clinics, prices, updates, groups, css, SITE):
                     li.append(f'{esc(ch["date"].replace("-","/"))}の確認で、{esc(C[p["clinicId"]]["name"])}の{esc(SUB.get(p["cat"], ""))}が{yen(ch["from"])}円→{yen(p["price"])}円に変わりました。')
         if not li: return ""
         return f'<h2>料金を比べて分かったこと</h2><ul class="ins">{"".join(f"<li>{x}</li>" for x in li[:6])}</ul><p class="note">キレイネが毎日、各院の公式サイトの料金表を確認して記録しているデータから作成しています。</p>'
+
+    def faq(ps, g, where):
+        """ページの料金データから作るよくある質問(本文 + FAQPage 構造化データ)。"""
+        qa = []
+        cat, label = g["subs"][0]
+        norm = sorted([p for p in ps if p["cat"] == cat and p.get("cond") == "通常"], key=unit_price)
+        unit = "1ccあたり" if cat == "rejuran" else label
+        if norm:
+            lo = norm[0]
+            qa.append((f'{where}で{g["name"]}がいちばん安いクリニックは？',
+                       f'{lastj}時点の通常価格({unit})では、{C[lo["clinicId"]]["name"]}の{lo.get("product") or g["short"]}が{yen(unit_price(lo))}円でいちばん安く掲載されています。製剤・単位数・部位が同じかどうかも合わせて確認してください。'))
+        if len(norm) >= 2:
+            v = [unit_price(p) for p in norm]
+            qa.append((f'{where}の{g["name"]}の料金相場はいくらですか？',
+                       f'掲載{len({p["clinicId"] for p in norm})}院の通常価格({unit})は、中央値{yen(statistics.median(v))}円、最安{yen(min(v))}円〜最高{yen(max(v))}円です。'))
+        cl = {p["clinicId"] for p in ps}
+        taxed = {p["clinicId"] for p in ps if p.get("tax")}
+        if cl:
+            qa.append(('掲載されている料金は税込ですか？',
+                       f'{len(cl)}院のうち{len(taxed)}院は公式サイトで税込表示を確認できました。それ以外の院は「税表記要確認」と表示しています。税抜表記の場合、支払額は約1.1倍になります。'))
+        first = {p["clinicId"] for p in ps if p.get("cond") == "初回"}
+        if first:
+            qa.append(('初回価格と通常価格はどちらで比べればいいですか？',
+                       f'{len(first)}院が初回価格を別に掲載しています。1回だけ試すなら初回価格、2回目以降も通うなら通常価格で比べるのがおすすめです。'))
+        if not qa: return "", ""
+        body = '<h2>よくある質問</h2><div class="faq">' + "".join(f'<h3>{esc(q)}</h3><p>{esc(a)}</p>' for q, a in qa) + '</div>'
+        ld = {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in qa]}
+        return body, f'<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>\n'
+
+    sdate = f"{int(last[5:7])}/{int(last[8:10])}"
+    TPRE = {"rejuran": "1cc ", "filler": "1cc ", "armpit5": "両ワキ5回 "}
+
+    def ptitle(where, g, n, ps):
+        """検索結果で目に入る価格を先頭寄りに入れたタイトル。"""
+        st = stats([p for p in ps if p["cat"] == g["subs"][0][0]])
+        pre = TPRE.get(g["subs"][0][0], "")
+        if st: return f'{where}の{g["name"]} {pre}最安{yen(st[0])}円〜 料金比較【{n}院・{sdate}更新】｜キレイネ'
+        return f'{where}の{g["name"]}料金比較・最安値【{n}院｜{lastj}更新】｜キレイネ'
 
     def cmins(cat, scope_pref):
         """{clinicId: その院の通常価格の最安(単価)} を、同じ都道府県の単独院(scope_pref=None なら全院)で集める。"""
@@ -322,10 +374,14 @@ def generate(OUT, clinics, prices, updates, groups, css, SITE):
             if n: prefs.append(f'<a href="/{slug}/{g["id"]}/">{esc(pref)}<small>{n}院</small></a>')
         body = (f'<h1>{esc(g["name"])}の料金相場と最安値【全国{ncl}院】</h1><p class="lead">全国{ncl}院の公式サイトに掲載された{esc(g["name"])}の料金{len(gp)}件をもとに、相場(中央値)と安い順の一覧をまとめました。{lastj}更新。</p>'
                 + insights(gp, g, "全国") + gsections(gp, g, limit=15) + f'<h2>都道府県から探す</h2><div class="links grid">{"".join(prefs)}</div>' + app_cta() + facts(g))
-        title = f'{g["name"]}の料金相場と安い順一覧【全国{ncl}院・{lastj}更新】｜キレイネ'
+        fq, fld = faq(gp, g, "全国")
+        body += fq
+        st0 = stats([p for p in gp if p["cat"] == g["subs"][0][0]])
+        title = (f'{g["name"]}の料金相場 {TPRE.get(g["subs"][0][0], "")}最安{yen(st0[0])}円・中央値{yen(st0[1])}円【全国{ncl}院・{sdate}更新】｜キレイネ' if st0 else
+                 f'{g["name"]}の料金相場と安い順一覧【全国{ncl}院・{lastj}更新】｜キレイネ')
         st = stats([p for p in gp if p["cat"] == g["subs"][0][0]])
         desc = f'{g["name"]}の料金を全国{ncl}院の公式サイトから比較。' + (f'{g["subs"][0][1]}の中央値は{yen(st[1])}円、最安は{yen(st[0])}円。' if st else "") + "安い順の一覧と都道府県別の料金がわかります。"
-        write(g["id"], title, desc, [("トップ", "/"), (g["name"], f'/{g["id"]}/')], body)
+        write(g["id"], title, desc, [("トップ", "/"), (g["name"], f'/{g["id"]}/')], body, extra_head=fld)
 
     # ---- prefecture hubs and prefecture x treatment ----
     for pref, slug in PREFS:
@@ -354,24 +410,26 @@ def generate(OUT, clinics, prices, updates, groups, css, SITE):
                 body += (f'<h2>全国チェーンの{esc(g["name"])}料金</h2><p class="note">全国展開のクリニックの共通料金です。{esc(pref)}内に院があるか、院ごとに料金が異なるかは各公式サイトでご確認ください。</p>'
                          + gsections(np_, g, limit=10, show_stats=False))
             other = [f'<a href="/{s2}/{g["id"]}/">{esc(p2)}</a>' for p2, s2 in PREFS if p2 != pref and local.get(p2) and any(p["clinicId"] in local[p2] and CAT2G.get(p["cat"]) is g for p in P)]
-            body += app_cta() + facts(g) + f'<h2>他の都道府県の{esc(g["name"])}料金</h2><div class="links grid">{"".join(other)}</div><p><a href="/{g["id"]}/">{esc(g["name"])}の全国相場を見る ›</a></p>'
+            fq, fld = faq(lp, g, pref)
+            body += app_cta() + fq + facts(g) + f'<h2>他の都道府県の{esc(g["name"])}料金</h2><div class="links grid">{"".join(other)}</div><p><a href="/{g["id"]}/">{esc(g["name"])}の全国相場を見る ›</a></p>'
             st = stats([p for p in lp if p["cat"] == g["subs"][0][0]])
-            title = f'{pref}の{g["name"]}料金比較・最安値【{nloc}院｜{lastj}更新】｜キレイネ'
+            title = ptitle(pref, g, nloc, lp)
             desc = f'{pref}の{g["name"]}の料金を{nloc}院の公式サイトから比較。' + (f'{g["subs"][0][1]}は最安{yen(st[0])}円・中央値{yen(st[1])}円。' if st else "") + "製剤・単位・初回価格の違いもわかります。"
-            write(f'{slug}/{g["id"]}', title, desc, [("トップ", "/"), (pref, f'/{slug}/'), (g["name"], f'/{slug}/{g["id"]}/')], body, noindex=nloc < MIN_INDEX)
+            write(f'{slug}/{g["id"]}', title, desc, [("トップ", "/"), (pref, f'/{slug}/'), (g["name"], f'/{slug}/{g["id"]}/')], body, extra_head=fld, noindex=nloc < MIN_INDEX)
             # area x treatment
             for aslug, (kind, label, cids) in areas.items():
                 ap = [p for p in lp if p["clinicId"] in cids]
                 n = len({p["clinicId"] for p in ap})
                 if n < 2: continue
                 where = label if kind == "ward" else f"{label}周辺"
+                fq, fld = faq(ap, g, where)
                 body = (f'<h1>{esc(where)}の{esc(g["name"])}料金比較【{n}院・安い順】</h1>'
                         f'<p class="lead">{esc(pref)}{esc(where)}で{esc(g["name"])}を受けられるクリニック{n}院の公式料金を安い順に掲載しています。{lastj}更新。</p>'
-                        + insights(ap, g, where) + gsections(ap, g) + app_cta() + f'<p><a href="/{slug}/{g["id"]}/">{esc(pref)}全体の{esc(g["name"])}料金を見る ›</a></p>' + facts(g))
+                        + insights(ap, g, where) + gsections(ap, g) + app_cta() + fq + f'<p><a href="/{slug}/{g["id"]}/">{esc(pref)}全体の{esc(g["name"])}料金を見る ›</a></p>' + facts(g))
                 st = stats([p for p in ap if p["cat"] == g["subs"][0][0]])
-                title = f'{label}の{g["name"]}料金比較・最安値【{n}院｜{lastj}更新】｜キレイネ'
+                title = ptitle(label, g, n, ap)
                 desc = f'{where}の{g["name"]}の料金を{n}院の公式サイトから比較。' + (f'{g["subs"][0][1]}は最安{yen(st[0])}円。' if st else "") + "安い順にわかります。"
-                write(f'{slug}/{aslug}/{g["id"]}', title, desc, [("トップ", "/"), (pref, f'/{slug}/'), (g["name"], f'/{slug}/{g["id"]}/'), (label, f'/{slug}/{aslug}/{g["id"]}/')], body, noindex=n < MIN_INDEX)
+                write(f'{slug}/{aslug}/{g["id"]}', title, desc, [("トップ", "/"), (pref, f'/{slug}/'), (g["name"], f'/{slug}/{g["id"]}/'), (label, f'/{slug}/{aslug}/{g["id"]}/')], body, extra_head=fld, noindex=n < MIN_INDEX)
         cl = sorted(ids, key=lambda i: (C[i]["name"], i))
         clinic_links = "".join(f'<a href="/clinic/{esc(i)}/">{esc(C[i]["name"])}<small>{esc(C[i].get("area",""))}</small></a>' for i in cl if any(p["clinicId"] == i for p in P))
         area_links = "".join(f'<a href="/{slug}/{a}/{g["id"]}/">{esc(v[1])}の{esc(g["short"])}</a>' for a, v in sorted(areas.items(), key=lambda x: (-len(x[1][2]), x[0])) for g in groups
@@ -393,4 +451,4 @@ def home_links(clinics, prices, groups):
         if c.get("scope") != "national" and c.get("pref") in PREF_SLUG: loc[c["pref"]] = loc.get(c["pref"], 0) + 1
     g = "".join(f'<a href="/{x["id"]}/">{html.escape(x["name"])}の料金相場</a>' for x in groups)
     p = "".join(f'<a href="/{PREF_SLUG[k]}/">{html.escape(k)}</a>' for k, _ in PREFS if k in loc)
-    return f'<footer class="kn-seo"><b>施術から探す</b><nav>{g}</nav><b>都道府県から探す</b><nav>{p}</nav><nav class="kn-legal"><a href="/guide/">料金の見方ガイド</a><a href="/guide/method/">編集方針</a><a href="/about">運営者情報</a><a href="/terms">利用規約</a><a href="/privacy">プライバシーポリシー</a><a href="/contact">お問い合わせ</a></nav></footer>'
+    return f'<footer class="kn-seo"><b>施術から探す</b><nav>{g}</nav><b>都道府県から探す</b><nav>{p}</nav><nav class="kn-legal"><a href="/guide/">料金の見方ガイド</a><a href="/guide/method/">編集方針</a><a href="/report/">料金相場レポート</a><a href="/about">運営者情報</a><a href="/terms">利用規約</a><a href="/privacy">プライバシーポリシー</a><a href="/contact">お問い合わせ</a></nav></footer>'

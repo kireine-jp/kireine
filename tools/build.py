@@ -4,7 +4,7 @@ live_data_dir holds clinics/*.json, prices/*.json, updates/*.json pulled from th
 """
 import json, glob, os, sys, re, datetime, subprocess, shutil
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import seo, guides
+import seo, guides, report
 
 LIVE, OUT = sys.argv[1], sys.argv[2]
 APP = None  # set below
@@ -106,6 +106,11 @@ if os.path.isdir(f"{OUT}/guide"): shutil.rmtree(f"{OUT}/guide")
 seo_urls += guides.generate(clinics, prices, updates, GROUPS,
     lambda path, title, desc, crumbs, body, og_type="article": seo.write_page(OUT, SITE, GROUPS, seo_css_full, path, title, desc, crumbs, body, og_type=og_type))
 
+# ---- 月間 料金相場レポート(/report/) ----
+if os.path.isdir(f"{OUT}/report"): shutil.rmtree(f"{OUT}/report")
+seo_urls += report.generate(clinics, prices, updates, GROUPS,
+    lambda path, title, desc, crumbs, body, og_type="article": seo.write_page(OUT, SITE, GROUPS, seo_css_full, path, title, desc, crumbs, body, og_type=og_type))
+
 # ---- static extras ----
 today = datetime.date.today().isoformat()
 open(f"{OUT}/robots.txt", "w").write(f"User-agent: *\nAllow: /\nDisallow: /cdn-cgi/\nSitemap: {SITE}/sitemap.xml\n")
@@ -115,7 +120,7 @@ import hashlib
 LM_PATH = f"{HERE}/lastmod.json"
 try: LM = json.load(open(LM_PATH, encoding="utf-8"))
 except Exception: LM = {}
-DATE_RE = re.compile(r"\d{4}[/.-]\d{1,2}[/.-]\d{1,2}|\d{4}年\d{1,2}月\d{1,2}日|\d{1,2}月\d{1,2}日|©\s*\d{4}")
+DATE_RE = re.compile(r"\d{1,2}/\d{1,2}更新|\d{4}[/.-]\d{1,2}[/.-]\d{1,2}|\d{4}年\d{1,2}月\d{1,2}日|\d{1,2}月\d{1,2}日|©\s*\d{4}")
 def page_file(u):
     if u == "": return f"{OUT}/index.html"
     if u.endswith("/"): return f"{OUT}/{u}index.html"
