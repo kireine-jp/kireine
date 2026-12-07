@@ -1,0 +1,23 @@
+{
+ "date": "2026-12-07",
+ "followers": null,
+ "media_count": null,
+ "week": {
+  "reach": null,
+  "profile_views": null,
+  "website_clicks": null,
+  "accounts_engaged": null,
+  "follows_and_unfollows": null
+ },
+ "posts": [],
+ "notes": [
+  "17841462444979218 : 400 {\"error\":{\"message\":\"Error validating access token: The session has been invalidated because the user changed their password or Facebook has changed the session",
+  "media : 400 {\"error\":{\"message\":\"Error validating access token: The session has been invalidated because the user changed their password or Facebook has changed the session",
+  "insights reach: 400 {\"error\":{\"message\":\"Error validating access token: The session has been invalidated because the user changed their password or Facebook has changed the session",
+  "insights profile_views: 400 {\"error\":{\"message\":\"Error validating access token: The session has been invalidated because the user changed their password or Facebook has changed the session",
+  "insights website_clicks: 400 {\"error\":{\"message\":\"Error validating access token: The session has been invalidated because the user changed their password or Facebook has changed the session",
+  "insights accounts_engaged: 400 {\"error\":{\"message\":\"Error validating access token: The session has been invalidated because the user changed their password or Facebook has changed the session",
+  "insights follows_and_unfollows: 400 {\"error\":{\"message\":\"Error validating access token: The session has been invalidated because the user changed their password or Facebook has changed the session"
+ ],
+ "followers_prev": null
+}
